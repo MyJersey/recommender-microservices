@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-simulator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-simulator
+  template:
+    metadata:
+      labels:
+        app: user-simulator
+    spec:
+      containers:
+      - name: user-simulator
+        image: user-simulator:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: RECOMMENDER_ENDPOINT
+          value: "http://recommender:5001/recommend"
+        - name: FEEDBACK_ENDPOINT
+          value: "http://feedback-collector:5002/feedback"
